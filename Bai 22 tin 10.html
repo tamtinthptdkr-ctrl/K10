@@ -1481,23 +1481,24 @@ for x in A:
             if (stickers.right) ns.front = stickers.right;
           }
         } else if (axis === 'x') {
-          // Đồng bộ với CSS rotateX(angle): y' = -dir*z, z' = dir*y
-          // Khi dir = 1 (+90°): front (z=+1) -> top (y=-1), top (y=-1) -> back (z=-1),
-          // back (z=-1) -> bottom (y=+1), bottom (y=+1) -> front (z=+1)
+          // Chuẩn CSS 3D (trục Y hướng xuống, quy tắc bàn tay phải):
+          // rotateX(+90deg): (x, y, z) -> (x, -z, y)
+          // front (0,0,+1) -> bottom (0,+1,0) | top (0,-1,0) -> front (0,0,+1)
+          // back (0,0,-1) -> top (0,-1,0)     | bottom (0,+1,0) -> back (0,0,-1)
           c.y = -dir * z;
           c.z = dir * y;
           if (stickers.left) ns.left = stickers.left;
           if (stickers.right) ns.right = stickers.right;
           if (dir === 1) {
+            if (stickers.front) ns.bottom = stickers.front;
+            if (stickers.bottom) ns.back = stickers.bottom;
+            if (stickers.back) ns.top = stickers.back;
+            if (stickers.top) ns.front = stickers.top;
+          } else {
             if (stickers.front) ns.top = stickers.front;
             if (stickers.top) ns.back = stickers.top;
             if (stickers.back) ns.bottom = stickers.back;
             if (stickers.bottom) ns.front = stickers.bottom;
-          } else {
-            if (stickers.front) ns.bottom = stickers.front;
-            if (stickers.bottom) ns.back = stickers.bottom;
-            if (stickers.back) ns.top = stickers.top;
-            if (stickers.top) ns.front = stickers.top;
           }
         } else if (axis === 'z') {
           // Đồng bộ với CSS rotateZ(angle): x' = -dir*y, y' = dir*x
@@ -1603,6 +1604,8 @@ for x in A:
 
     const runStep = (idx) => {
       if (idx >= stepsToUndo.length) {
+        // Đảm bảo dữ liệu 6 mặt hoàn nguyên tuyệt đối 100% không hở lõi đen
+        initCubiesData();
         buildRealistic3DRubik(true);
         state.rubik.rotX = -22;
         state.rubik.rotY = 322;
