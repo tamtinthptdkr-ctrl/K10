@@ -1465,62 +1465,60 @@ for x in A:
         const { x, y, z, stickers } = c;
         const ns = {};
         if (axis === 'y') {
+          // CSS rotateY(+90deg): x' = z, z' = -x
+          // front (0,0,1) -> right (1,0,0) -> back (0,0,-1) -> left (-1,0,0) -> front
           c.x = dir * z;
           c.z = -dir * x;
           if (stickers.top) ns.top = stickers.top;
           if (stickers.bottom) ns.bottom = stickers.bottom;
           if (dir === 1) {
-            if (stickers.front) ns.right = stickers.front;
-            if (stickers.right) ns.back = stickers.right;
-            if (stickers.back) ns.left = stickers.back;
-            if (stickers.left) ns.front = stickers.left;
+            if (stickers.front)  ns.right = stickers.front;
+            if (stickers.right)  ns.back  = stickers.right;
+            if (stickers.back)   ns.left  = stickers.back;
+            if (stickers.left)   ns.front = stickers.left;
           } else {
-            if (stickers.front) ns.left = stickers.front;
-            if (stickers.left) ns.back = stickers.left;
-            if (stickers.back) ns.right = stickers.back;
-            if (stickers.right) ns.front = stickers.right;
+            if (stickers.front)  ns.left  = stickers.front;
+            if (stickers.left)   ns.back  = stickers.left;
+            if (stickers.back)   ns.right = stickers.back;
+            if (stickers.right)  ns.front = stickers.right;
           }
         } else if (axis === 'x') {
-          // Chuẩn CSS 3D (trục Y hướng xuống, quy tắc bàn tay phải):
-          // rotateX(+90deg): (x, y, z) -> (x, -z, y)
-          // front (0,0,+1) -> bottom (0,+1,0) | top (0,-1,0) -> front (0,0,+1)
-          // back (0,0,-1) -> top (0,-1,0)     | bottom (0,+1,0) -> back (0,0,-1)
+          // CSS rotateX(+90deg): y' = -z, z' = y
+          // front (0,0,1) -> top (0,-1,0) -> back (0,0,-1) -> bottom (0,1,0) -> front
           c.y = -dir * z;
           c.z = dir * y;
           if (stickers.left) ns.left = stickers.left;
           if (stickers.right) ns.right = stickers.right;
           if (dir === 1) {
-            if (stickers.front) ns.bottom = stickers.front;
-            if (stickers.bottom) ns.back = stickers.bottom;
-            if (stickers.back) ns.top = stickers.back;
-            if (stickers.top) ns.front = stickers.top;
+            if (stickers.front)  ns.top    = stickers.front;
+            if (stickers.top)    ns.back   = stickers.top;
+            if (stickers.back)   ns.bottom = stickers.back;
+            if (stickers.bottom) ns.front  = stickers.bottom;
           } else {
-            if (stickers.front) ns.top = stickers.front;
-            if (stickers.top) ns.back = stickers.top;
-            if (stickers.back) ns.bottom = stickers.back;
-            if (stickers.bottom) ns.front = stickers.bottom;
+            if (stickers.front)  ns.bottom = stickers.front;
+            if (stickers.bottom) ns.back   = stickers.bottom;
+            if (stickers.back)   ns.top    = stickers.back;
+            if (stickers.top)    ns.front  = stickers.top;
           }
         } else if (axis === 'z') {
-          // Đồng bộ với CSS rotateZ(angle): x' = -dir*y, y' = dir*x
-          // Khi dir = 1 (+90°): top (y=-1) -> right (x=+1), right (x=+1) -> bottom (y=+1),
-          // bottom (y=+1) -> left (x=-1), left (x=-1) -> top (y=-1)
+          // CSS rotateZ(+90deg): x' = -y, y' = x
+          // top (0,-1,0) -> right (1,0,0) -> bottom (0,1,0) -> left (-1,0,0) -> top
           c.x = -dir * y;
           c.y = dir * x;
           if (stickers.front) ns.front = stickers.front;
           if (stickers.back) ns.back = stickers.back;
           if (dir === 1) {
-            if (stickers.top) ns.right = stickers.top;
-            if (stickers.right) ns.bottom = stickers.right;
-            if (stickers.bottom) ns.left = stickers.bottom;
-            if (stickers.left) ns.top = stickers.left;
+            if (stickers.top)    ns.right  = stickers.top;
+            if (stickers.right)  ns.bottom = stickers.right;
+            if (stickers.bottom) ns.left   = stickers.bottom;
+            if (stickers.left)   ns.top    = stickers.left;
           } else {
-            if (stickers.top) ns.left = stickers.top;
-            if (stickers.left) ns.bottom = stickers.left;
-            if (stickers.bottom) ns.right = stickers.bottom;
-            if (stickers.right) ns.top = stickers.right;
+            if (stickers.top)    ns.left   = stickers.top;
+            if (stickers.left)   ns.bottom = stickers.left;
+            if (stickers.bottom) ns.right  = stickers.bottom;
+            if (stickers.right)  ns.top    = stickers.right;
           }
         }
-        // Đảm bảo không bao giờ gán trùng sticker cũ khi không đổi mặt
         c.stickers = ns;
       });
       if (recordMove) {
