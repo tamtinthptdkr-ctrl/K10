@@ -66,12 +66,12 @@
       </a>
 
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <a id="headerQuickBtn" href="Bai 24 tin 10.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
-          <span id="headerQuickText">✨ Học nhanh Bài 24</span>
+        <a id="headerQuickBtn" href="Bai 25 tin 10.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+          <span id="headerQuickText">✨ Học nhanh Bài 25</span>
         </a>
-        <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-100">
-          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-          <span id="publishedCountBadge">34 bài học</span>
+        <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-100" title="Tự động kiểm tra bài mới mỗi 30 giây">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="publishedCountBadge">4/34 bài đã mở</span>
         </div>
       </div>
     </div>
@@ -132,22 +132,22 @@
 
             <div class="space-y-2">
               <h2 id="featuredTitle" class="text-xl sm:text-2xl font-bold text-white leading-snug">
-                Bài 24. Xâu kí tự
+                Bài 25. Một số lệnh làm việc với xâu kí tự
               </h2>
               <p id="featuredDesc" class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-                Khái niệm xâu, truy cập kí tự qua chỉ số, hàm len(), duyệt xâu bằng for, toán tử in, Rubik 3D và Code Lab.
+                Tìm kiếm xâu con với find(), tách xâu split() và nối xâu join() trong Python.
               </p>
             </div>
 
             <div id="featuredQuickLinks" class="pt-2 grid grid-cols-3 gap-2.5">
-              <a href="Bai 22 tin 10.html" class="py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-center font-semibold text-xs sm:text-sm transition">
-                Bài 22
-              </a>
               <a href="Bai 23 tin 10.html" class="py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-center font-semibold text-xs sm:text-sm transition">
                 Bài 23
               </a>
-              <a href="Bai 24 tin 10.html" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-bold text-xs sm:text-sm shadow transition">
-                Bài 24 →
+              <a href="Bai 24 tin 10.html" class="py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-center font-semibold text-xs sm:text-sm transition">
+                Bài 24
+              </a>
+              <a href="Bai 25 tin 10.html" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center font-bold text-xs sm:text-sm shadow transition">
+                Bài 25 →
               </a>
             </div>
           </div>
@@ -204,18 +204,24 @@
         <button id="closeModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
           Đóng lại
         </button>
-        <a id="modalLatestLink" href="Bai 24 tin 10.html" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
-          Mở Bài 24 ngay →
+        <a id="modalLatestLink" href="Bai 25 tin 10.html" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+          Mở Bài 25 ngay →
         </a>
       </div>
     </div>
+  </div>
+
+  <!-- Toast Notification when new lesson is detected live -->
+  <div id="liveToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs sm:text-sm font-medium">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+    <span id="liveToastText">Đã tự động cập nhật bài học mới!</span>
   </div>
 
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div class="font-semibold text-slate-700">Tin học 10 – Kết nối tri thức với cuộc sống</div>
-      <div>Tự động nhận diện bài học mới • Responsive cho Máy tính, Tablet &amp; Điện thoại</div>
+      <div>Tự động cập nhật bài mới không cần tải lại trang • Responsive mọi thiết bị</div>
     </div>
   </footer>
 
@@ -280,7 +286,14 @@
         link: 'Bai 24 tin 10.html',
         ready: true
       },
-      { num: 25, topic: 5, title: 'Một số lệnh làm việc với xâu kí tự', desc: 'Tìm kiếm xâu con với find(), tách xâu split() và nối xâu join() trong Python.' },
+      {
+        num: 25,
+        topic: 5,
+        title: 'Một số lệnh làm việc với xâu kí tự',
+        desc: 'Tìm kiếm xâu con với find(), tách xâu split() và nối xâu join() trong Python.',
+        link: 'Bai 25 tin 10.html',
+        ready: true
+      },
       { num: 26, topic: 5, title: 'Hàm trong Python', desc: 'Cách định nghĩa hàm với def, lời gọi hàm và giá trị trả về return.' },
       { num: 27, topic: 5, title: 'Tham số của hàm', desc: 'Phân biệt tham số và đối số, truyền giá trị cho hàm khi thực hiện chương trình.' },
       { num: 28, topic: 5, title: 'Phạm vi của biến', desc: 'Phân biệt biến cục bộ bên trong hàm và biến toàn cục ngoài hàm.' },
@@ -295,6 +308,7 @@
 
     let activeTopic = 'all';
     let searchQuery = '';
+    let isScanning = false;
 
     const topicFiltersEl = document.getElementById('topicFilters');
     const lessonGridEl = document.getElementById('lessonGrid');
@@ -317,6 +331,19 @@
         .replace(/đ/g, 'd');
     }
 
+    function showToast(message) {
+      const toast = document.getElementById('liveToast');
+      const toastText = document.getElementById('liveToastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 4500);
+    }
+
     function updateFeaturedUI() {
       const readyLessons = lessons.filter(l => l.ready && l.link);
       if (readyLessons.length === 0) return;
@@ -324,7 +351,6 @@
       const latest = readyLessons[readyLessons.length - 1];
       const recentThree = readyLessons.slice(-3);
 
-      // Update header button & badge
       const headerQuickBtn = document.getElementById('headerQuickBtn');
       const headerQuickText = document.getElementById('headerQuickText');
       const publishedCountBadge = document.getElementById('publishedCountBadge');
@@ -336,7 +362,6 @@
         publishedCountBadge.textContent = `${readyLessons.length}/${lessons.length} bài đã mở`;
       }
 
-      // Update hero featured box
       const featuredTopicBadge = document.getElementById('featuredTopicBadge');
       const featuredTitle = document.getElementById('featuredTitle');
       const featuredDesc = document.getElementById('featuredDesc');
@@ -356,7 +381,6 @@
         }).join('');
       }
 
-      // Update modal CTA
       const modalLatestLink = document.getElementById('modalLatestLink');
       if (modalLatestLink) {
         modalLatestLink.href = latest.link;
@@ -364,24 +388,46 @@
       }
     }
 
-    // Automatically probe GitHub Pages for newly uploaded "Bai X tin 10.html" files
-    async function autoDetectUploadedLessons() {
-      const checks = lessons.map(async (lesson) => {
-        const candidateFile = lesson.link || `Bai ${lesson.num} tin 10.html`;
-        try {
-          const res = await fetch(encodeURI(candidateFile), { method: 'HEAD', cache: 'no-store' });
-          if (res.ok) {
-            lesson.link = candidateFile;
-            lesson.ready = true;
-          }
-        } catch (err) {
-          // Ignore network/file protocol errors when opened locally
-        }
-      });
+    // Live auto-detection without page refresh (runs on load, on tab focus, and every 30s)
+    async function autoDetectUploadedLessons(notifyOnNew = false) {
+      if (isScanning || window.location.protocol === 'file:') return;
+      isScanning = true;
 
-      await Promise.all(checks);
-      updateFeaturedUI();
-      renderLessons();
+      let newlyDetected = [];
+      const timestamp = Date.now();
+
+      try {
+        const checks = lessons.map(async (lesson) => {
+          if (lesson.ready && lesson.link) return;
+          const candidateFile = `Bai ${lesson.num} tin 10.html`;
+          try {
+            const res = await fetch(`${encodeURI(candidateFile)}?v=${timestamp}`, {
+              method: 'HEAD',
+              cache: 'no-store'
+            });
+            if (res.ok) {
+              lesson.link = candidateFile;
+              lesson.ready = true;
+              newlyDetected.push(lesson.num);
+            }
+          } catch (err) {
+            // Ignore transient network errors
+          }
+        });
+
+        await Promise.all(checks);
+
+        if (newlyDetected.length > 0) {
+          updateFeaturedUI();
+          renderLessons();
+          if (notifyOnNew) {
+            newlyDetected.sort((a, b) => a - b);
+            showToast(`Đã tự động mở khóa Bài ${newlyDetected.join(', ')}!`);
+          }
+        }
+      } finally {
+        isScanning = false;
+      }
     }
 
     function renderTopicFilters() {
@@ -535,10 +581,23 @@
       if (e.key === 'Escape') closeLessonModal();
     });
 
+    // Initial render & scan
     updateFeaturedUI();
     renderTopicFilters();
     renderLessons();
-    autoDetectUploadedLessons();
+    autoDetectUploadedLessons(false);
+
+    // Re-scan automatically every 30 seconds without needing F5
+    setInterval(() => {
+      autoDetectUploadedLessons(true);
+    }, 30000);
+
+    // Re-scan immediately when switching back to this browser tab
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        autoDetectUploadedLessons(true);
+      }
+    });
   </script>
 </body>
 </html>
