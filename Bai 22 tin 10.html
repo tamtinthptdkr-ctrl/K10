@@ -358,6 +358,20 @@
     .music-controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .vol-badge { background: #fff; border: 1px solid var(--border); padding: 0.38rem 0.7rem; border-radius: 9px; font-size: 0.8rem; font-weight: 800; color: var(--primary); cursor: pointer; }
 
+    /* THANH ĐIỂM & STREAK */
+    .rubik-stats-bar {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;
+    }
+    .stat-chip {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 0.42rem 0.85rem; font-size: 0.84rem; font-weight: 800; color: #1e293b;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .stat-chip.xp { border-color: #93c5fd; background: #eff6ff; color: var(--primary); }
+    .stat-chip.streak { border-color: #fcd34d; background: #fef3c7; color: #92400e; }
+    .stat-chip.moves { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+
     .rubik-main-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1.25rem; align-items: start; }
     .stage-pill { display: inline-block; font-size: 0.78rem; color: var(--primary); background: #eff6ff; border: 1px solid #93c5fd; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 700; margin-bottom: 0.55rem; }
     .rubik-question-heading { font-size: 1.28rem; font-weight: 800; color: #0f172a; line-height: 1.42; margin-bottom: 1rem; }
@@ -380,9 +394,18 @@
       border-radius: 50%; pointer-events: none; transform: scaleY(0.62);
     }
     .rubik-drag-tip {
-      position: absolute; top: 10px; right: 12px; font-size: 0.72rem; font-weight: 700; color: #334155;
-      background: rgba(255, 255, 255, 0.9); padding: 0.24rem 0.65rem; border-radius: 999px; border: 1px solid #cbd5e1; pointer-events: none;
+      position: absolute; top: 10px; right: 12px; font-size: 0.7rem; font-weight: 700; color: #334155;
+      background: rgba(255, 255, 255, 0.92); padding: 0.22rem 0.6rem; border-radius: 999px; border: 1px solid #cbd5e1;
+      pointer-events: none; white-space: nowrap; max-width: calc(100% - 24px); z-index: 12;
     }
+    .rubik-hint-face-btn {
+      position: absolute; top: 10px; left: 12px; font-size: 0.72rem; font-weight: 800; color: #1e3a8a;
+      background: #dbeafe; border: 1.5px solid #60a5fa; padding: 0.24rem 0.68rem; border-radius: 999px;
+      cursor: pointer; z-index: 12; display: none; font-family: inherit;
+    }
+    .rubik-hint-face-btn.show { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .rubik-hint-face-btn:hover { background: #bfdbfe; }
+
     .rubik-solve-banner {
       position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
       font-size: 0.78rem; font-weight: 800; color: #78350f;
@@ -396,77 +419,28 @@
     .rubik-cube-3d.smooth-snap { transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1); }
     .rubik-cube-3d.cinematic-pan { transition: transform 0.9s ease-in-out; }
     .rubik-cube-3d.slow-showcase { transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1); }
-  // XOAY CHẬM RÃI VỀ ĐÚNG CÁC MẶT KHI TÌM RA THÔNG ĐIỆP (CÓ GÓC QUAY CINEMATIC 3D)
-  function animateRubikAutoSolve(showModalAfter = false) {
-    if (isAutoSolving) return;
-    isAutoSolving = true;
-    const stage = document.getElementById('rubik-stage');
-    const banner = document.getElementById('rubik-solve-banner');
 
-    // Tự động cuộn mượt tới giữa màn hình nơi đặt khối Rubik 3D
-    stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-    stage.classList.add('auto-solving');
-    banner.textContent = '✨ Đang xoay Rubik về đúng các mặt...';
-    banner.classList.add('show');
-
-    // Nếu học sinh chưa xáo trộn, ta xáo nhanh 4 bước khác nhau rồi quay ngược chậm rãi
-    if (moveHistory.length === 0) {
-      const demo = [['y', -1, 90], ['x', 1, 90], ['z', 1, 90], ['y', 1, -90]];
-      demo.forEach(m => rotateRubikSlice(m[0], m[1], m[2], true, true));
-      buildRealistic3DRubik();
+    .cubie-3d {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      left: -26px;
+      top: -26px;
+      transform-style: preserve-3d;
     }
-
-    const stepsToUndo = moveHistory.slice().reverse();
-    moveHistory = [];
-
-    // Đưa khối về góc nhìn 3/4 rõ 3 mặt trước khi xoay
-    state.rubik.rotX = -26;
-    state.rubik.rotY = -38;
-    applyCubeRotation(true, false);
-
-    const runStep = (idx) => {
-      if (idx >= stepsToUndo.length) {
-        // Các mặt đã về đúng màu -> bật ánh sáng viền vàng & xoay 360° trình diễn
-        buildRealistic3DRubik(true);
-        state.rubik.rotX = -22;
-        state.rubik.rotY = 322;
-        applyCubeRotation(true, true);
-        playVictoryFanfare();
-        launchConfetti(140);
-        banner.textContent = '✅ Tuyệt vời! 6 mặt Rubik đã hoàn nguyên!';
-
-        setTimeout(() => {
-          state.rubik.rotY = -36;
-          applyCubeRotation(false, false);
-          stage.classList.remove('auto-solving');
-          banner.classList.remove('show');
-          banner.textContent = '✨ Đang xoay Rubik về đúng các mặt...';
-          isAutoSolving = false;
-          if (showModalAfter) openEpicModal();
-        }, 2500);
-        return;
-      }
-
-      // Đổi góc camera nhẹ theo từng bước để học sinh nhìn rõ tầng đang xoay
-      const camAngles = [
-        { x: -30, y: -55 }, { x: -18, y: 28 }, { x: -34, y: -15 }, { x: -24, y: 42 }
-      ];
-      const ang = camAngles[idx % camAngles.length];
-      state.rubik.rotX = ang.x;
-      state.rubik.rotY = ang.y;
-      const cubeEl = document.getElementById('rubik-cube-3d');
-      cubeEl.classList.remove('smooth-snap', 'slow-showcase');
-      cubeEl.classList.add('cinematic-pan');
-      cubeEl.style.transform = `rotateX(${ang.x}deg) rotateY(${ang.y}deg)`;
-
-      const [axis, layerVal, angleDeg] = stepsToUndo[idx];
-      rotateRubikSlice(axis, layerVal, -angleDeg, false, false, 720);
-      setTimeout(() => runStep(idx + 1), 860);
-    };
-
-    setTimeout(() => runStep(0), 500);
-  }
+    .cubie-face {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      background: #0f172a;
+      border: 1px solid #020617;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
     .cubie-face.front  { transform: translateZ(26px); }
     .cubie-face.back   { transform: rotateY(180deg) translateZ(26px); }
     .cubie-face.right  { transform: rotateY(90deg) translateZ(26px); }
@@ -478,11 +452,17 @@
       width: 44px; height: 44px; border-radius: 7px; display: flex; align-items: center; justify-content: center;
       font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; font-weight: 800; color: #0f172a; cursor: pointer;
       box-shadow: inset 0 2px 4px rgba(255,255,255,0.72), inset 0 -2px 4px rgba(0,0,0,0.18), 0 1px 3px rgba(0,0,0,0.45);
-      transition: transform 0.14s, filter 0.14s;
+      transition: transform 0.14s, filter 0.14s, box-shadow 0.18s;
     }
     .sticker-tile:hover { filter: brightness(1.08); transform: scale(1.05); }
     .sticker-tile.solved-tile { opacity: 0.45; box-shadow: inset 0 0 0 2.5px #1e3a8a; }
     .sticker-tile.restored-glow { opacity: 1 !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.9), 0 0 12px rgba(255,255,255,0.75); }
+    .sticker-tile.target-pulse {
+      animation: targetGlow 0.9s infinite alternate;
+      box-shadow: 0 0 0 3px #f59e0b, 0 0 14px rgba(245, 158, 11, 0.85);
+      transform: scale(1.06);
+    }
+    @keyframes targetGlow { from { filter: brightness(1); } to { filter: brightness(1.18); } }
 
     .st-blue   { background: linear-gradient(145deg, #bae6fd 0%, #38bdf8 100%); color: #0c4a6e; }
     .st-pink   { background: linear-gradient(145deg, #fbcfe8 0%, #f472b6 100%); color: #831843; }
@@ -518,7 +498,8 @@
     .collected-word-pill { background: #fff; border: 1.5px solid #93c5fd; color: var(--primary); font-weight: 800; font-size: 0.84rem; padding: 0.28rem 0.68rem; border-radius: 8px; }
 
     .sentence-builder { background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 14px; padding: 1rem; min-height: 64px; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.7rem 0; }
-    .word-chip { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%); color: #fff; padding: 0.38rem 0.78rem; border-radius: 9px; font-weight: 700; font-size: 0.86rem; cursor: pointer; border: none; font-family: inherit; }
+    .word-chip { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%); color: #fff; padding: 0.38rem 0.78rem; border-radius: 9px; font-weight: 700; font-size: 0.86rem; cursor: pointer; border: none; font-family: inherit; transition: transform 0.14s, box-shadow 0.14s; }
+    .word-chip.selected-swap { outline: 3px solid #f59e0b; transform: scale(1.06); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4); }
     .word-chip.bank { background: #e2e8f0; color: #1e293b; }
     .word-chip.bank:disabled { opacity: 0.38; cursor: not-allowed; }
 
@@ -833,6 +814,12 @@ for x in A:
     </div>
     <audio id="custom-audio-player" loop></audio>
 
+    <div class="rubik-stats-bar">
+      <div class="stat-chip xp">⭐ Điểm XP: <span id="rubik-xp">0</span></div>
+      <div class="stat-chip streak">🔥 Chuỗi đúng: <span id="rubik-streak">0</span></div>
+      <div class="stat-chip moves">🔄 Số bước xoay tầng: <span id="rubik-moves">0</span></div>
+    </div>
+
     <div class="rubik-main-grid">
       <div class="card">
         <div class="stage-pill" id="rubik-progress-label">Chặng 3 – Kiểu dữ liệu danh sách • Câu 1/12</div>
@@ -852,6 +839,7 @@ for x in A:
         </div>
 
         <div class="rubik-stage-box" id="rubik-stage">
+          <button class="rubik-hint-face-btn" id="btn-hint-face" onclick="focusTargetFace()">🧭 Xoay tới mặt chứa mã</button>
           <div class="rubik-drag-tip">🖱️ Kéo để xoay 360°</div>
           <div class="rubik-floor-shadow"></div>
           <div class="rubik-cube-3d" id="rubik-cube-3d"></div>
@@ -859,12 +847,12 @@ for x in A:
         </div>
 
         <div class="face-btn-row" id="face-buttons">
-          <button class="face-btn active" onclick="rotateToFace('blue', this)">Xanh dương</button>
-          <button class="face-btn" onclick="rotateToFace('pink', this)">Hồng</button>
-          <button class="face-btn" onclick="rotateToFace('yellow', this)">Vàng</button>
-          <button class="face-btn" onclick="rotateToFace('white', this)">Trắng</button>
-          <button class="face-btn" onclick="rotateToFace('green', this)">Xanh lá</button>
-          <button class="face-btn" onclick="rotateToFace('orange', this)">Cam</button>
+          <button class="face-btn active" data-face="blue" onclick="rotateToFace('blue', this)">Xanh dương</button>
+          <button class="face-btn" data-face="pink" onclick="rotateToFace('pink', this)">Hồng</button>
+          <button class="face-btn" data-face="yellow" onclick="rotateToFace('yellow', this)">Vàng</button>
+          <button class="face-btn" data-face="white" onclick="rotateToFace('white', this)">Trắng</button>
+          <button class="face-btn" data-face="green" onclick="rotateToFace('green', this)">Xanh lá</button>
+          <button class="face-btn" data-face="orange" onclick="rotateToFace('orange', this)">Cam</button>
         </div>
 
         <div class="slice-ctrl-bar">
@@ -891,7 +879,7 @@ for x in A:
 
     <div class="card">
       <div class="card-title">🧩 Sắp xếp thông điệp bí mật</div>
-      <p style="font-size: 0.88rem; color: var(--text-muted);">Chọn 12 từ theo thứ tự em suy luận rồi nhấn <strong>Kiểm tra thông điệp</strong>. Khi tìm đúng thông điệp, khối Rubik 3D sẽ <strong>tự động xoay chậm rãi về đúng các mặt</strong> để em theo dõi!</p>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">Chọn 12 từ theo thứ tự em suy luận rồi nhấn <strong>Kiểm tra thông điệp</strong>. Mẹo: <strong>bấm 2 từ bất kỳ trong khung câu để đổi chỗ cho nhau!</strong></p>
       <div class="sentence-builder" id="user-sentence"><span style="color: #94a3b8; font-size: 0.84rem;">Thông điệp của em...</span></div>
       <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem;" id="word-bank"></div>
       <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
@@ -987,7 +975,7 @@ for x in A:
       <div class="epic-message-text">“Danh sách trong Python giúp lưu trữ và xử lí dữ liệu nhanh”</div>
     </div>
     <div style="position: relative; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
-      <button class="btn btn-secondary" onclick="closeEpicModal(); animateRubikAutoSolve();">🎬 Xem Rubik tự xoay giải</button>
+      <button class="btn btn-secondary" onclick="closeEpicModal(); animateRubikAutoSolve(false);">🎬 Xem Rubik tự xoay giải</button>
       <button class="btn btn-gold" onclick="closeEpicModal(); switchTab(4);">Tiếp tục sang Vận dụng →</button>
     </div>
   </div>
@@ -1003,7 +991,8 @@ for x in A:
     explore: { list: [10, 25, 30, 45, 60], idxTried: false, opTried: false },
     rubik: {
       currentQIndex: 0, selectedOptionIdx: null, awaitingCodeClick: false, targetCode: null,
-      activeFace: 'blue', rotX: -28, rotY: -36, collectedIndices: [], selectedWords: [], messageSolved: false
+      activeFace: 'blue', rotX: -28, rotY: -36, collectedIndices: [], selectedWords: [], messageSolved: false,
+      xp: 0, streak: 0, moves: 0, swapIndex: null
     },
     lab: { currentIdx: 0, passed: new Set() }
   };
@@ -1015,6 +1004,15 @@ for x in A:
     white:  { label: 'Trắng',      side: 'right',  codes: [21, 26, 39, 60, 52, 30, 62, 27, 41], viewAngle: { x: -22, y: -114 } },
     green:  { label: 'Xanh lá',    side: 'back',   codes: [28, 42, 22, 45, 44, 18, 35, 47, 14], viewAngle: { x: -22, y: 156 } },
     orange: { label: 'Cam',        side: 'bottom', codes: [31, 58, 15, 56, 25, 23, 29, 61, 10], viewAngle: { x: 64,  y: -25 } }
+  };
+
+  const sideToViewAngle = {
+    top:    { x: -68, y: -20, faceKey: 'blue' },
+    bottom: { x: 68,  y: -20, faceKey: 'orange' },
+    front:  { x: -18, y: -15, faceKey: 'yellow' },
+    back:   { x: -18, y: 165, faceKey: 'green' },
+    right:  { x: -18, y: -105, faceKey: 'white' },
+    left:   { x: -18, y: 75,  faceKey: 'pink' }
   };
 
   const rubikQuestions = [
@@ -1044,7 +1042,7 @@ for x in A:
       starter: `ds = [float(x) for x in input().split()]\nprint("Danh sách:", ds)\nprint("Số lượng:", len(ds))\n# Hãy viết thêm lệnh in Tổng và Trung bình cộng bên dưới\n`,
       solution: `ds = [float(x) for x in input().split()]\nprint("Danh sách:", ds)\nprint("Số lượng:", len(ds))\nprint("Tổng:", sum(ds))\nprint("Trung bình:", sum(ds) / len(ds))`,
       hint: "Sử dụng hàm <code>sum(ds)</code> để tính tổng và <code>sum(ds) / len(ds)</code> để tính điểm trung bình. Nhớ đóng mở ngoặc đầy đủ trong <code>print()</code>.",
-      check: (output, code) => {
+      check: (output) => {
         const nums = parseStdinNumbers();
         const total = nums.reduce((a, b) => a + b, 0);
         const avg = total / nums.length;
@@ -1375,6 +1373,12 @@ for x in A:
   let cubiesData = [];
   let moveHistory = []; // lưu [axis, layerVal, angleDeg]
 
+  function updateRubikStatsUI() {
+    document.getElementById('rubik-xp').textContent = state.rubik.xp;
+    document.getElementById('rubik-streak').textContent = state.rubik.streak;
+    document.getElementById('rubik-moves').textContent = state.rubik.moves;
+  }
+
   function initCubiesData() {
     cubiesData = [];
     moveHistory = [];
@@ -1391,6 +1395,27 @@ for x in A:
     }
   }
 
+  function findSideOfCode(code) {
+    for (const c of cubiesData) {
+      for (const side of ['front', 'back', 'right', 'left', 'top', 'bottom']) {
+        if (c.stickers[side] && c.stickers[side].code === code) return side;
+      }
+    }
+    return null;
+  }
+
+  function focusTargetFace() {
+    if (!state.rubik.awaitingCodeClick || !state.rubik.targetCode) return;
+    const side = findSideOfCode(state.rubik.targetCode);
+    if (!side || !sideToViewAngle[side]) return;
+    const view = sideToViewAngle[side];
+    state.rubik.rotX = view.x;
+    state.rubik.rotY = view.y;
+    applyCubeRotation(true, false);
+    document.querySelectorAll('.face-btn').forEach(b => b.classList.toggle('active', b.dataset.face === view.faceKey));
+    buildRealistic3DRubik(false);
+  }
+
   function playSliceClick() {
     ensureAudioCtx();
     const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
@@ -1405,6 +1430,7 @@ for x in A:
 
   function applyCubeRotation(smooth = false, slowShowcase = false) {
     const el = document.getElementById('rubik-cube-3d');
+    el.classList.remove('cinematic-pan');
     el.classList.toggle('smooth-snap', smooth && !slowShowcase);
     el.classList.toggle('slow-showcase', slowShowcase);
     el.style.transform = `rotateX(${state.rubik.rotX}deg) rotateY(${state.rubik.rotY}deg)`;
@@ -1424,7 +1450,8 @@ for x in A:
       });
       html += `<div class="cubie-3d" data-cubie-idx="${idx}" style="transform: translate3d(${c.x * 52}px, ${c.y * 52}px, ${c.z * 52}px);">${facesHtml}</div>`;
     });
-    cubeEl.innerHTML = html; applyCubeRotation(false);
+    cubeEl.innerHTML = html;
+    applyCubeRotation(false);
   }
 
   function rotateRubikSlice(axis, layerVal, angleDeg, instant = false, recordMove = true, durationMs = 400) {
@@ -1438,7 +1465,8 @@ for x in A:
         const { x, y, z, stickers } = c;
         const ns = {};
         if (axis === 'y') {
-          c.x = dir * z; c.z = -dir * x;
+          c.x = dir * z;
+          c.z = -dir * x;
           if (stickers.top) ns.top = stickers.top;
           if (stickers.bottom) ns.bottom = stickers.bottom;
           if (dir === 1) {
@@ -1453,7 +1481,11 @@ for x in A:
             if (stickers.right) ns.front = stickers.right;
           }
         } else if (axis === 'x') {
-          c.y = -dir * z; c.z = dir * y;
+          // Đồng bộ với CSS rotateX(angle): y' = -dir*z, z' = dir*y
+          // Khi dir = 1 (+90°): front (z=+1) -> top (y=-1), top (y=-1) -> back (z=-1),
+          // back (z=-1) -> bottom (y=+1), bottom (y=+1) -> front (z=+1)
+          c.y = -dir * z;
+          c.z = dir * y;
           if (stickers.left) ns.left = stickers.left;
           if (stickers.right) ns.right = stickers.right;
           if (dir === 1) {
@@ -1464,11 +1496,15 @@ for x in A:
           } else {
             if (stickers.front) ns.bottom = stickers.front;
             if (stickers.bottom) ns.back = stickers.bottom;
-            if (stickers.back) ns.top = stickers.back;
+            if (stickers.back) ns.top = stickers.top;
             if (stickers.top) ns.front = stickers.top;
           }
         } else if (axis === 'z') {
-          c.x = -dir * y; c.y = dir * x;
+          // Đồng bộ với CSS rotateZ(angle): x' = -dir*y, y' = dir*x
+          // Khi dir = 1 (+90°): top (y=-1) -> right (x=+1), right (x=+1) -> bottom (y=+1),
+          // bottom (y=+1) -> left (x=-1), left (x=-1) -> top (y=-1)
+          c.x = -dir * y;
+          c.y = dir * x;
           if (stickers.front) ns.front = stickers.front;
           if (stickers.back) ns.back = stickers.back;
           if (dir === 1) {
@@ -1483,9 +1519,16 @@ for x in A:
             if (stickers.right) ns.top = stickers.right;
           }
         }
+        // Đảm bảo không bao giờ gán trùng sticker cũ khi không đổi mặt
         c.stickers = ns;
       });
-      if (recordMove) moveHistory.push([axis, layerVal, angleDeg]);
+      if (recordMove) {
+        moveHistory.push([axis, layerVal, angleDeg]);
+        if (!instant) {
+          state.rubik.moves++;
+          updateRubikStatsUI();
+        }
+      }
     };
 
     if (instant) { applyLogic(); return; }
@@ -1533,16 +1576,18 @@ for x in A:
     showToast('🔀 Đã xáo trộn khối Rubik 3D! Bạn vẫn có thể kéo xoay hoặc bấm mã số để giải.');
   }
 
-  // XOAY CHẬM RÃI VỀ ĐÚNG CÁC MẶT KHI TÌM RA THÔNG ĐIỆP
-  function animateRubikAutoSolve() {
+  // XOAY CHẬM RÃI VỀ ĐÚNG CÁC MẶT KHI TÌM RA THÔNG ĐIỆP (CÓ GÓC QUAY CINEMATIC 3D)
+  function animateRubikAutoSolve(showModalAfter = false) {
     if (isAutoSolving) return;
     isAutoSolving = true;
     const stage = document.getElementById('rubik-stage');
     const banner = document.getElementById('rubik-solve-banner');
+
+    stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     stage.classList.add('auto-solving');
+    banner.textContent = '✨ Đang xoay Rubik về đúng các mặt...';
     banner.classList.add('show');
 
-    // Nếu học sinh chưa xáo trộn, ta xáo nhanh 4 bước rồi quay ngược chậm rãi để học sinh thấy hiệu ứng đẹp mắt
     if (moveHistory.length === 0) {
       const demo = [['y', -1, 90], ['x', 1, 90], ['z', 1, 90], ['y', 1, -90]];
       demo.forEach(m => rotateRubikSlice(m[0], m[1], m[2], true, true));
@@ -1552,16 +1597,20 @@ for x in A:
     const stepsToUndo = moveHistory.slice().reverse();
     moveHistory = [];
 
+    state.rubik.rotX = -26;
+    state.rubik.rotY = -38;
+    applyCubeRotation(true, false);
+
     const runStep = (idx) => {
       if (idx >= stepsToUndo.length) {
-        // Sau khi các mặt đã về đúng màu -> xoay 360° chậm rãi trình diễn
         buildRealistic3DRubik(true);
-        state.rubik.rotX = -26;
-        state.rubik.rotY = 324;
+        state.rubik.rotX = -22;
+        state.rubik.rotY = 322;
         applyCubeRotation(true, true);
         playVictoryFanfare();
-        launchConfetti(110);
-        banner.textContent = '✅ Đã hoàn nguyên đúng 6 mặt Rubik!';
+        launchConfetti(140);
+        banner.textContent = '✅ Tuyệt vời! 6 mặt Rubik đã hoàn nguyên!';
+
         setTimeout(() => {
           state.rubik.rotY = -36;
           applyCubeRotation(false, false);
@@ -1569,19 +1618,33 @@ for x in A:
           banner.classList.remove('show');
           banner.textContent = '✨ Đang xoay Rubik về đúng các mặt...';
           isAutoSolving = false;
+          if (showModalAfter) openEpicModal();
         }, 2500);
         return;
       }
+
+      const camAngles = [
+        { x: -30, y: -55 }, { x: -18, y: 28 }, { x: -34, y: -15 }, { x: -24, y: 42 }
+      ];
+      const ang = camAngles[idx % camAngles.length];
+      state.rubik.rotX = ang.x;
+      state.rubik.rotY = ang.y;
+      const cubeEl = document.getElementById('rubik-cube-3d');
+      cubeEl.classList.remove('smooth-snap', 'slow-showcase');
+      cubeEl.classList.add('cinematic-pan');
+      cubeEl.style.transform = `rotateX(${ang.x}deg) rotateY(${ang.y}deg)`;
+
       const [axis, layerVal, angleDeg] = stepsToUndo[idx];
       rotateRubikSlice(axis, layerVal, -angleDeg, false, false, 720);
-      setTimeout(() => runStep(idx + 1), 820);
+      setTimeout(() => runStep(idx + 1), 860);
     };
 
-    setTimeout(() => runStep(0), 350);
+    setTimeout(() => runStep(0), 500);
   }
 
   function mkSticker(code, colorKey, solvedCodes, glowRestored = false) {
-    return `<div class="sticker-tile st-${colorKey} ${solvedCodes.has(code) ? 'solved-tile' : ''} ${glowRestored ? 'restored-glow' : ''}" onclick="if(!wasDragged){event.stopPropagation();handleRubikCodeClick(${code});}">${code}</div>`;
+    const isTarget = state.rubik.awaitingCodeClick && state.rubik.targetCode === code;
+    return `<div class="sticker-tile st-${colorKey} ${solvedCodes.has(code) ? 'solved-tile' : ''} ${glowRestored ? 'restored-glow' : ''} ${isTarget ? 'target-pulse' : ''}" onclick="if(!wasDragged){event.stopPropagation();handleRubikCodeClick(${code});}">${code}</div>`;
   }
   function rotateToFace(faceKey, btnEl) {
     state.rubik.activeFace = faceKey;
@@ -1593,7 +1656,12 @@ for x in A:
   function initRubikDragControls() {
     const stage = document.getElementById('rubik-stage');
     let down = false, sx = 0, sy = 0, srx = 0, sry = 0;
-    stage.addEventListener('pointerdown', e => { down = true; wasDragged = false; sx = e.clientX; sy = e.clientY; srx = state.rubik.rotX; sry = state.rubik.rotY; document.getElementById('rubik-cube-3d').classList.remove('smooth-snap', 'slow-showcase'); });
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      down = true; wasDragged = false; sx = e.clientX; sy = e.clientY;
+      srx = state.rubik.rotX; sry = state.rubik.rotY;
+      document.getElementById('rubik-cube-3d').classList.remove('smooth-snap', 'slow-showcase', 'cinematic-pan');
+    });
     window.addEventListener('pointermove', e => {
       if (!down) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
@@ -1620,6 +1688,7 @@ for x in A:
       btn.innerHTML = `<span>${opt.text}</span><span class="code-badge">${opt.code}</span>`;
       btn.onclick = () => selectRubikOption(oIdx, btn); c.appendChild(btn);
     });
+    document.getElementById('btn-hint-face').classList.remove('show');
     if (done) {
       document.getElementById('target-code-display').textContent = item.options[item.correct].code;
       document.getElementById('rubik-instruction').textContent = `✓ Đã thu thập từ khóa "${item.word}".`;
@@ -1638,11 +1707,19 @@ for x in A:
     if (oIdx === item.correct) {
       btnEl.classList.add('correct'); const code = item.options[oIdx].code;
       state.rubik.awaitingCodeClick = true; state.rubik.targetCode = code;
+      state.rubik.streak++;
+      state.rubik.xp += 10 + Math.min(state.rubik.streak * 2, 10);
+      updateRubikStatsUI();
       document.getElementById('target-code-display').textContent = code;
       document.getElementById('rubik-instruction').innerHTML = `✓ Chính xác! Xoay khối Rubik 3D để bấm vào ô số <strong style="color:#1e3a8a;">${code}</strong> nhận từ khóa.`;
+      document.getElementById('btn-hint-face').classList.add('show');
+      buildRealistic3DRubik(false);
       playWinChime();
     } else {
-      btnEl.classList.add('wrong'); playErrorTone();
+      btnEl.classList.add('wrong');
+      state.rubik.streak = 0;
+      updateRubikStatsUI();
+      playErrorTone();
       document.getElementById('rubik-instruction').textContent = '✗ Đáp án chưa đúng, em thử lại nhé!';
     }
   }
@@ -1650,9 +1727,15 @@ for x in A:
     if (!state.rubik.awaitingCodeClick) { showToast('Hãy chọn đáp án đúng trước khi bấm ô số trên Rubik!'); return; }
     if (code === state.rubik.targetCode) {
       const qIdx = state.rubik.currentQIndex;
-      if (!state.rubik.collectedIndices.includes(qIdx)) state.rubik.collectedIndices.push(qIdx);
-      state.rubik.awaitingCodeClick = false; playWinChime();
-      document.getElementById('rubik-instruction').innerHTML = `🎉 Giải mã thành công! Từ khóa: <strong>"${rubikQuestions[qIdx].word}"</strong>.`;
+      if (!state.rubik.collectedIndices.includes(qIdx)) {
+        state.rubik.collectedIndices.push(qIdx);
+        state.rubik.xp += 15;
+        updateRubikStatsUI();
+      }
+      state.rubik.awaitingCodeClick = false;
+      document.getElementById('btn-hint-face').classList.remove('show');
+      playWinChime();
+      document.getElementById('rubik-instruction').innerHTML = `🎉 Giải mã thành công! Từ khóa: <strong>"${rubikQuestions[qIdx].word}"</strong> (+15 XP).`;
       updateCollectedUI(); buildRealistic3DRubik(); renderFlatCodeMatrix(); renderWordBank();
       if (state.rubik.collectedIndices.length < 12) document.getElementById('btn-next-question').style.display = 'inline-flex';
       else { document.getElementById('btn-next-question').style.display = 'none'; launchConfetti(90); showToast('🏆 Đã thu đủ 12 từ! Hãy sắp xếp thông điệp bên dưới.'); }
@@ -1680,7 +1763,7 @@ for x in A:
       if (!state.rubik.collectedIndices.includes(idx)) return;
       const chip = document.createElement('button'); chip.className = 'word-chip bank'; chip.textContent = rubikQuestions[idx].word;
       chip.disabled = state.rubik.selectedWords.includes(idx);
-      chip.onclick = () => { state.rubik.selectedWords.push(idx); renderSentence(); renderWordBank(); };
+      chip.onclick = () => { state.rubik.selectedWords.push(idx); state.rubik.swapIndex = null; renderSentence(); renderWordBank(); };
       bank.appendChild(chip);
     });
   }
@@ -1688,20 +1771,42 @@ for x in A:
     const box = document.getElementById('user-sentence');
     if (state.rubik.selectedWords.length === 0) { box.innerHTML = '<span style="color:#94a3b8;font-size:0.84rem;">Thông điệp của em...</span>'; return; }
     box.innerHTML = '';
-    state.rubik.selectedWords.forEach(idx => { const c = document.createElement('span'); c.className = 'word-chip'; c.textContent = rubikQuestions[idx].word; box.appendChild(c); });
+    state.rubik.selectedWords.forEach((wordIdx, pos) => {
+      const c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'word-chip' + (state.rubik.swapIndex === pos ? ' selected-swap' : '');
+      c.textContent = rubikQuestions[wordIdx].word;
+      c.title = 'Bấm 2 từ để đổi chỗ';
+      c.onclick = () => {
+        if (state.rubik.swapIndex === null) {
+          state.rubik.swapIndex = pos;
+        } else if (state.rubik.swapIndex === pos) {
+          state.rubik.swapIndex = null;
+        } else {
+          const i = state.rubik.swapIndex;
+          const tmp = state.rubik.selectedWords[i];
+          state.rubik.selectedWords[i] = state.rubik.selectedWords[pos];
+          state.rubik.selectedWords[pos] = tmp;
+          state.rubik.swapIndex = null;
+        }
+        renderSentence();
+      };
+      box.appendChild(c);
+    });
   }
-  function undoLastWord() { state.rubik.selectedWords.pop(); renderSentence(); renderWordBank(); }
-  function clearSentence() { state.rubik.selectedWords = []; renderSentence(); renderWordBank(); }
+  function undoLastWord() { state.rubik.selectedWords.pop(); state.rubik.swapIndex = null; renderSentence(); renderWordBank(); }
+  function clearSentence() { state.rubik.selectedWords = []; state.rubik.swapIndex = null; renderSentence(); renderWordBank(); }
   function checkSecretMessage() {
     if (state.rubik.selectedWords.length < 12) { showToast('Em cần thu thập và chọn đủ 12 từ trước khi kiểm tra!'); return; }
     if (state.rubik.selectedWords.every((v, i) => v === i)) {
       state.rubik.messageSolved = true;
+      state.rubik.xp += 50;
+      updateRubikStatsUI();
       playWinChime();
       showToast('🎉 Chính xác! Hãy quan sát khối Rubik 3D tự động xoay về đúng các mặt...');
       const li = document.getElementById('chk-r-msg');
       li.textContent = '✓ Sắp xếp chính xác thông điệp: "Danh sách trong Python giúp lưu trữ và xử lí dữ liệu nhanh".'; li.classList.add('done');
       checkRubikUnlock();
-      // Cuộn lên Rubik -> tự xoay chậm rãi giải xong -> mới bật bảng vinh danh!
       animateRubikAutoSolve(true);
     } else { playErrorTone(); showToast('Thứ tự chưa đúng! Gợi ý: "Danh sách trong Python..."'); }
   }
@@ -1715,6 +1820,8 @@ for x in A:
   function resetRubikGame() {
     state.rubik.currentQIndex = 0; state.rubik.awaitingCodeClick = false; state.rubik.targetCode = null;
     state.rubik.collectedIndices = []; state.rubik.selectedWords = []; state.rubik.messageSolved = false;
+    state.rubik.xp = 0; state.rubik.streak = 0; state.rubik.moves = 0; state.rubik.swapIndex = null;
+    updateRubikStatsUI();
     initCubiesData();
     updateCollectedUI(); renderRubikQuestion(); buildRealistic3DRubik(); renderFlatCodeMatrix(); renderWordBank(); renderSentence();
   }
@@ -1759,7 +1866,6 @@ for x in A:
     return raw.split(/\s+/).map(Number).filter(n => !isNaN(n));
   }
 
-  // Bộ thông dịch Python mini chuyên dụng cho các bài tập List
   function executeMiniPython(code, stdinStr) {
     const lines = code.replace(/\r/g, '').split('\n');
     const env = {};
@@ -1822,7 +1928,6 @@ for x in A:
       }
       if (!isNaN(Number(e))) return Number(e);
 
-      // Chuyển hàm Python sang JS an toàn
       let jsExpr = e
         .replace(/\blen\(([^)]+)\)/g, '($1).length')
         .replace(/\bsum\(([^)]+)\)/g, '($1).reduce((a,b)=>a+b,0)')
@@ -1858,7 +1963,6 @@ for x in A:
 
         checkBrackets(stripped, i + 1);
 
-        // print(...)
         if (/^print\s*\(/.test(stripped)) {
           const inner = stripped.slice(stripped.indexOf('(') + 1, stripped.lastIndexOf(')'));
           const args = [];
@@ -1878,7 +1982,6 @@ for x in A:
           i++; continue;
         }
 
-        // var.append(val)
         const appMatch = stripped.match(/^(\w+)\.append\((.*)\)$/);
         if (appMatch) {
           const [, arrName, arg] = appMatch;
@@ -1889,7 +1992,6 @@ for x in A:
           i++; continue;
         }
 
-        // for x in arr:
         const forMatch = stripped.match(/^for\s+(\w+)\s+in\s+(\w+)\s*:$/);
         if (stripped.startsWith('for ') && !forMatch) {
           if (!stripped.endsWith(':')) {
@@ -1917,7 +2019,6 @@ for x in A:
           i = bodyEnd; continue;
         }
 
-        // if cond:
         if (stripped.startsWith('if ')) {
           if (!stripped.endsWith(':')) {
             throw { line: i + 1, type: 'SyntaxError (Thiếu dấu hai chấm)', detail: `Câu lệnh if ở dòng ${i + 1} thiếu dấu ":".`, fix: 'Thêm dấu ":" vào cuối câu lệnh if.' };
@@ -1939,7 +2040,6 @@ for x in A:
           i = bodyEnd; continue;
         }
 
-        // Gán biến var = expr
         const assignMatch = stripped.match(/^(\w+)\s*=\s*(.+)$/);
         if (assignMatch && !stripped.includes('==')) {
           env[assignMatch[1]] = evalExpr(assignMatch[2], i + 1);
