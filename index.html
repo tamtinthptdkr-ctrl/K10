@@ -28,7 +28,6 @@
     }
   </script>
   <style>
-    /* Custom subtle animations and glassmorphism */
     body {
       background:
         radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
@@ -82,8 +81,8 @@
       </a>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <a href="Bai 22 tin 10.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-sm shadow-md hover:brightness-105 transition">
-          <span>✨ Học nhanh Bài 22</span>
+        <a href="Bai 23 tin 10.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-sm shadow-md hover:brightness-105 transition">
+          <span>✨ Học nhanh Bài 23</span>
         </a>
         <div class="px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-900 font-bold text-xs sm:text-sm flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -96,7 +95,6 @@
   <!-- HERO SECTION -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
     <div class="hero-gradient rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-xl relative overflow-hidden">
-      <!-- Decorative blurs -->
       <div class="absolute -top-24 -right-24 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-teal-400/20 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -112,20 +110,17 @@
             Tổng hợp đầy đủ 6 chủ đề và 34 bài học theo chương trình GDPT 2018. Tích hợp mô phỏng trực quan, trò chơi Rubik 3D giải mã và phòng thực hành lập trình Python ngay trên trình duyệt.
           </p>
 
-          <!-- Search Bar -->
           <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
             <div class="relative flex-1">
               <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">🔍</span>
               <input
                 type="text"
                 id="search-input"
-                placeholder="Tìm tên bài, số bài (ví dụ: Bài 22, danh sách, Python...)"
+                placeholder="Tìm tên bài, số bài (ví dụ: Bài 22, Bài 23, danh sách...)"
                 class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white text-slate-900 placeholder-slate-400 font-medium text-sm shadow-lg outline-none focus:ring-4 focus:ring-amber-400/50 transition"
-                oninput="renderLessons()"
               >
             </div>
             <button
-              onclick="clearSearch()"
               id="btn-clear-search"
               class="hidden px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition"
             >
@@ -138,17 +133,21 @@
         <div class="lg:col-span-4">
           <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 shadow-lg">
             <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider">Đang nổi bật</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider">Mới cập nhật</span>
               <span class="text-xs font-mono text-blue-200">Chủ đề 5</span>
             </div>
-            <h2 class="text-lg font-extrabold text-white mb-1.5">Bài 22. Kiểu dữ liệu danh sách</h2>
+            <h2 class="text-lg font-extrabold text-white mb-1.5">Bài 23. Một số lệnh làm việc với dữ liệu danh sách</h2>
             <p class="text-xs text-blue-100/90 leading-relaxed mb-4">
-              Có mô phỏng chỉ số dương/âm, trò chơi <strong>Rubik 3D tự xoay giải chậm</strong> và <strong>4 bài tập gõ code Python</strong> có kiểm tra lỗi.
+              Mô phỏng <code>insert()</code>, <code>remove()</code>, <code>pop()</code>, <code>index()</code>, <code>count()</code>, <code>sort()</code>, <strong>Rubik 3D</strong> và <strong>Code Lab</strong>.
             </p>
-            <a href="Bai 22 tin 10.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-md transition">
-              <span>Mở bài học ngay</span>
-              <span>→</span>
-            </a>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="Bai 22 tin 10.html" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition">
+                <span>Bài 22</span>
+              </a>
+              <a href="Bai 23 tin 10.html" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-md transition">
+                <span>Bài 23 →</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -162,46 +161,41 @@
         <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Lọc theo chủ đề</span>
         <span id="result-count" class="text-xs font-bold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-full">Hiển thị 34 bài học</span>
       </div>
-      <div class="flex flex-wrap gap-2" id="topic-filters">
-        <!-- Populated by JS -->
-      </div>
+      <div class="flex flex-wrap gap-2" id="topic-filters"></div>
     </div>
   </section>
 
   <!-- LESSONS GRID -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 pb-16 flex-1">
-    <div id="lessons-container" class="space-y-8">
-      <!-- Populated by JS -->
-    </div>
+    <div id="lessons-container" class="space-y-8"></div>
 
-    <!-- Empty State -->
     <div id="empty-state" class="hidden bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center shadow-sm">
       <div class="text-5xl mb-3">🔎</div>
       <h3 class="text-lg font-extrabold text-slate-800 mb-1">Không tìm thấy bài học phù hợp</h3>
       <p class="text-sm text-slate-500 mb-5">Hãy thử tìm với từ khóa khác hoặc nhấn nút bên dưới để xem tất cả bài học.</p>
-      <button onclick="clearSearch(); selectTopic('all');" class="px-5 py-2.5 rounded-xl bg-blue-900 text-white font-bold text-sm hover:bg-blue-800 transition">
+      <button id="btn-reset-empty" class="px-5 py-2.5 rounded-xl bg-blue-900 text-white font-bold text-sm hover:bg-blue-800 transition">
         Xem tất cả 34 bài học
       </button>
     </div>
   </main>
 
   <!-- MODAL FOR UPCOMING LESSONS -->
-  <div id="coming-soon-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeModal(event)">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 text-center" onclick="event.stopPropagation()">
+  <div id="coming-soon-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 text-center">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-2xl mb-4 border border-blue-100">
         🛠️
       </div>
       <span id="modal-topic" class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">Chủ đề</span>
       <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-2">Tên bài học</h3>
       <p class="text-sm text-slate-600 leading-relaxed mb-6">
-        Bài học tương tác này đang được biên soạn. Hiện tại bạn có thể trải nghiệm đầy đủ bài học mẫu tương tác cực hay tại <strong>Bài 22. Kiểu dữ liệu danh sách</strong>.
+        Bài học tương tác này đang được biên soạn. Hiện tại bạn có thể trải nghiệm đầy đủ tại <strong>Bài 22</strong> và <strong>Bài 23</strong>.
       </p>
       <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
-        <button onclick="hideModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition">
+        <button id="btn-modal-close" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition">
           Đóng lại
         </button>
-        <a href="Bai 22 tin 10.html" class="px-4 py-2.5 rounded-xl bg-blue-900 text-white font-bold text-sm hover:bg-blue-800 transition">
-          Mở Bài 22 ngay →
+        <a href="Bai 23 tin 10.html" class="px-4 py-2.5 rounded-xl bg-blue-900 text-white font-bold text-sm hover:bg-blue-800 transition">
+          Mở Bài 23 ngay →
         </a>
       </div>
     </div>
@@ -216,7 +210,6 @@
   </footer>
 
   <script>
-    // Dữ liệu đầy đủ 6 Chủ đề & 34 bài học SGK Tin học 10 – Kết nối tri thức (KNTT)
     const topics = [
       { id: 'all', name: 'Tất cả chủ đề', short: 'Tất cả', icon: '📚', color: 'blue' },
       { id: 1, name: 'Chủ đề 1. Máy tính và xã hội tri thức', short: 'CĐ 1: Máy tính & XH', icon: '💻', color: 'indigo' },
@@ -228,7 +221,6 @@
     ];
 
     const lessons = [
-      // Chủ đề 1
       { num: 1, topic: 1, title: 'Thông tin và xử lí thông tin', desc: 'Phân biệt dữ liệu, thông tin, đơn vị lưu trữ dữ liệu và thiết bị số.' },
       { num: 2, topic: 1, title: 'Vai trò của thiết bị thông minh và tin học đối với xã hội', desc: 'Tác động của tin học và cách mạng công nghiệp 4.0.' },
       { num: 3, topic: 1, title: 'Một số kiểu dữ liệu và dữ liệu văn bản', desc: 'Biểu diễn số nguyên, thực, bảng mã ASCII và Unicode.' },
@@ -237,21 +229,17 @@
       { num: 6, topic: 1, title: 'Dữ liệu âm thanh và hình ảnh', desc: 'Số hóa âm thanh, điểm ảnh (pixel) và độ sâu màu.' },
       { num: 7, topic: 1, title: 'Thực hành sử dụng thiết bị số thông dụng', desc: 'Kết nối, chia sẻ tệp và khai thác tiện ích trên thiết bị thông minh.' },
 
-      // Chủ đề 2
       { num: 8, topic: 2, title: 'Mạng máy tính trong cuộc sống hiện đại', desc: 'Phân loại mạng LAN, WAN, Internet và điện toán đám mây.' },
       { num: 9, topic: 2, title: 'An toàn trên không gian mạng', desc: 'Nhận diện phần mềm độc hại, lừa đảo và cách phòng tránh.' },
       { num: 10, topic: 2, title: 'Thực hành khai thác tài nguyên trên Internet', desc: 'Tìm kiếm nâng cao, lưu trữ đám mây và dịch trực tuyến.' },
 
-      // Chủ đề 3
       { num: 11, topic: 3, title: 'Ứng xử trên môi trường số. Nghĩa vụ tôn trọng bản quyền', desc: 'Văn hóa ứng xử văn minh, bản quyền và sở hữu trí tuệ.' },
 
-      // Chủ đề 4
       { num: 12, topic: 4, title: 'Phần mềm thiết kế đồ họa', desc: 'Phân biệt đồ họa vector và bitmap, làm quen phần mềm Inkscape.' },
       { num: 13, topic: 4, title: 'Bổ sung các đối tượng đồ họa', desc: 'Vẽ hình, tô màu, biến đổi và ghép các đối tượng vector.' },
       { num: 14, topic: 4, title: 'Làm việc với đối tượng đường và văn bản', desc: 'Chỉnh sửa nút (node), uốn cong đường và tạo chữ nghệ thuật.' },
       { num: 15, topic: 4, title: 'Hoàn thiện hình ảnh đồ họa', desc: 'Thiết kế sản phẩm hoàn chỉnh và xuất tệp ảnh chất lượng cao.' },
 
-      // Chủ đề 5
       { num: 16, topic: 5, title: 'Ngôn ngữ lập trình bậc cao và Python', desc: 'Làm quen môi trường lập trình Python và câu lệnh print().' },
       { num: 17, topic: 5, title: 'Biến và lệnh gán', desc: 'Quy tắc đặt tên biến, kiểu dữ liệu cơ bản và phép toán số học.' },
       { num: 18, topic: 5, title: 'Các lệnh vào ra đơn giản', desc: 'Nhập dữ liệu bằng input(), chuyển đổi kiểu int(), float().' },
@@ -267,7 +255,15 @@
         featured: true,
         tags: ['Rubik 3D', 'Code Lab']
       },
-      { num: 23, topic: 5, title: 'Một số lệnh làm việc với dữ liệu danh sách', desc: 'Thao tác cắt lát, sắp xếp, tìm kiếm và xóa phần tử trong list.' },
+      {
+        num: 23,
+        topic: 5,
+        title: 'Một số lệnh làm việc với dữ liệu danh sách',
+        desc: 'Chèn insert(), xoá remove()/pop(), tìm index(), đếm count(), sắp xếp sort(), đảo ngược reverse().',
+        href: 'Bai 23 tin 10.html',
+        featured: true,
+        tags: ['Rubik 3D', 'Code Lab']
+      },
       { num: 24, topic: 5, title: 'Xâu kí tự', desc: 'Biểu diễn, chỉ số, độ dài và duyệt xâu kí tự trong Python.' },
       { num: 25, topic: 5, title: 'Một số lệnh làm việc với xâu kí tự', desc: 'Các hàm split(), join(), find(), replace() xử lí xâu.' },
       { num: 26, topic: 5, title: 'Hàm trong Python', desc: 'Định nghĩa hàm bằng def, tham số và giá trị trả về return.' },
@@ -278,7 +274,6 @@
       { num: 31, topic: 5, title: 'Thực hành viết chương trình đơn giản', desc: 'Vận dụng tổng hợp cấu trúc điều khiển, danh sách và hàm.' },
       { num: 32, topic: 5, title: 'Ôn tập lập trình Python', desc: 'Hệ thống hóa kiến thức lập trình Python lớp 10.' },
 
-      // Chủ đề 6
       { num: 33, topic: 6, title: 'Nghề thiết kế đồ họa máy tính', desc: 'Kiến thức, kĩ năng và cơ hội nghề nghiệp ngành thiết kế đồ họa.' },
       { num: 34, topic: 6, title: 'Nghề phát triển phần mềm', desc: 'Quy trình làm phần mềm và định hướng nghề nghiệp lập trình viên.' }
     ];
@@ -302,7 +297,7 @@
         const btn = document.createElement('button');
         btn.className = `topic-pill px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 ${selectedTopic === t.id ? 'active' : ''}`;
         btn.innerHTML = `<span>${t.icon}</span><span>${t.short}</span><span class="opacity-70 font-mono text-[11px]">(${count})</span>`;
-        btn.onclick = () => selectTopic(t.id);
+        btn.addEventListener('click', () => selectTopic(t.id));
         container.appendChild(btn);
       });
     }
@@ -342,7 +337,6 @@
       }
       empty.classList.add('hidden');
 
-      // Group by topic
       const activeTopics = topics.filter(t => t.id !== 'all' && filtered.some(l => l.topic === t.id));
       let html = '';
 
@@ -361,16 +355,19 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${tLessons.map(l => createLessonCard(l, t)).join('')}
+              ${tLessons.map(l => createLessonCard(l)).join('')}
             </div>
           </section>
         `;
       });
 
       container.innerHTML = html;
+      container.querySelectorAll('[data-coming-soon]').forEach(btn => {
+        btn.addEventListener('click', () => showComingSoon(Number(btn.dataset.comingSoon)));
+      });
     }
 
-    function createLessonCard(l, topic) {
+    function createLessonCard(l) {
       const isLive = Boolean(l.href);
       const borderCls = l.featured
         ? 'border-2 border-amber-400 bg-gradient-to-br from-white via-amber-50/40 to-blue-50/40 shadow-md'
@@ -388,7 +385,7 @@
         ? `<a href="${l.href}" class="mt-4 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-900 to-blue-600 text-white font-bold text-sm hover:brightness-110 transition shadow-sm">
             <span>Vào học ngay</span><span>→</span>
            </a>`
-        : `<button onclick="showComingSoon(${l.num})" class="mt-4 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 font-bold text-xs transition">
+        : `<button data-coming-soon="${l.num}" class="mt-4 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 font-bold text-xs transition">
             <span>Xem thông tin</span>
            </button>`;
 
@@ -430,11 +427,14 @@
       modal.classList.remove('flex');
     }
 
-    function closeModal(e) {
+    document.getElementById('search-input').addEventListener('input', renderLessons);
+    document.getElementById('btn-clear-search').addEventListener('click', clearSearch);
+    document.getElementById('btn-reset-empty').addEventListener('click', () => { clearSearch(); selectTopic('all'); });
+    document.getElementById('btn-modal-close').addEventListener('click', hideModal);
+    document.getElementById('coming-soon-modal').addEventListener('click', (e) => {
       if (e.target.id === 'coming-soon-modal') hideModal();
-    }
+    });
 
-    // Init
     renderTopicFilters();
     renderLessons();
   </script>
